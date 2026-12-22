@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PideYa</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="nav-container" aria-label="Menú principal">
+            <a class="brand" asp-controller="Menu" asp-action="Index">PideYa</a>
+            <div class="nav-links">
+                <a asp-controller="Menu" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Menu" ? "seleccionado" : "")">Menú del estudiante</a>
+                <a asp-controller="MenuAdmin" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "MenuAdmin" ? "seleccionado" : "")">Administrar menú</a>
+            </div>
+        </nav>
+    </header>
+    <main class="content">@RenderBody()</main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

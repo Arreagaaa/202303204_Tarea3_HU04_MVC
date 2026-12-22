@@ -1,0 +1,9 @@
+OK: GET de administración lista todos los productos, con estado y botón por fila.
+OK: GET del estudiante excluye el producto inicialmente inactivo.
+OK: POST desactiva el producto 2 y responde con redirección HTTP 302.
+OK: POST activa el producto 3 y responde con redirección HTTP 302.
+OK: el menú del estudiante refleja ambos cambios y solo muestra los activos.
+OK: identificador inexistente devuelve HTTP 404 sin modificar el catálogo.
+OK: POST sin token devuelve HTTP 400 y GET de modificación devuelve HTTP 405.
+OK: si no hay productos activos se muestra el mensaje de menú vacío.
+OK: catálogo restaurado a su estado inicial.

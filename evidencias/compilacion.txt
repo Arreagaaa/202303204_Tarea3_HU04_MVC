@@ -1,0 +1,9 @@
+SDK de .NET: 10.0.405
+Comando: dotnet build -c Release --no-restore
+  HU04_MenuMVC -> ./bin/Release/net10.0/HU04_MenuMVC.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.86

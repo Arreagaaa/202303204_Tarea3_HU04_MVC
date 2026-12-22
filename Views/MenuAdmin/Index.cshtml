@@ -1,0 +1,41 @@
+@using System.Globalization
+@model IReadOnlyList<Producto>
+@{
+    ViewData["Title"] = "Administrar menú";
+    var cultura = CultureInfo.GetCultureInfo("es-GT");
+}
+
+<h1>Administrar menú</h1>
+<p class="intro">Activa o desactiva los productos disponibles para los estudiantes.</p>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var producto in Model)
+            {
+                <tr data-producto-id="@producto.Id">
+                    <td>@producto.Id</td>
+                    <td>@producto.Nombre</td>
+                    <td>Q @producto.Precio.ToString("0.00", cultura)</td>
+                    <td><span class="estado @(producto.Activo ? "activo" : "inactivo")">@(producto.Activo ? "Activo" : "Inactivo")</span></td>
+                    <td>
+                        <form asp-controller="MenuAdmin" asp-action="CambiarEstado" method="post">
+                            <input type="hidden" name="id" value="@producto.Id" />
+                            <button type="submit" class="@(producto.Activo ? "desactivar" : "activar")">
+                                @(producto.Activo ? "Desactivar" : "Activar")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

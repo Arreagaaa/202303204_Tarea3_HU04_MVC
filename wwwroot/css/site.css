@@ -1,0 +1,42 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202b38;
+    background: #f7f8fa;
+    line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { text-decoration: none; color: inherit; }
+header { background: white; border-bottom: 1px solid #d9e0e7; }
+.nav-container {
+    max-width: 1080px; margin: auto; padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { font-weight: 700; font-size: 23px; color: #173b63; }
+.nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nav-links a { padding: 7px 13px; border-radius: 5px; font-size: 15px; }
+.nav-links a:hover, .nav-links a.seleccionado { background: #e8eef5; color: #174778; }
+.content { max-width: 1080px; margin: 45px auto; padding: 0 24px; }
+h1 { font-size: 29px; line-height: 1.2; margin: 0 0 10px; font-weight: 700; color: #172b42; }
+.intro { color: #536171; font-size: 15px; margin: 0 0 28px; }
+.table-container { border: 1px solid #dce2e8; border-radius: 7px; overflow-x: auto; background: white; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: 14px 20px; border-bottom: 1px solid #e5eaf0; }
+th { font-size: 14px; color: #3d4d60; background: #edf1f5; }
+td { font-size: 15px; }
+tr:last-child td { border-bottom: 0; }
+.estado { display: inline-block; padding: 4px 11px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.activo { color: #176139; background: #e1f1e6; }
+.inactivo { color: #525a64; background: #edf0f3; }
+button { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 12px; min-width: 105px; border-radius: 5px; border: 1px solid #315982; }
+button.activar { color: #fff; background: #315982; }
+button.desactivar { color: #315982; background: white; }
+button:hover { filter: brightness(0.94); }
+button:focus-visible, a:focus-visible { outline: 3px solid #7297bd; outline-offset: 2px; }
+.empty { background: white; border: 1px solid #dce2e8; border-radius: 7px; padding: 18px; }
+@media (max-width: 650px) {
+    .nav-container { align-items: flex-start; flex-direction: column; }
+    .content { margin-top: 30px; }
+    th, td { padding: 12px; white-space: nowrap; }
+}
